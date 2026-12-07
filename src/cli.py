@@ -24,8 +24,10 @@ def main(argv=None):
         tokens = tokenize(source)
         constants = Parser(tokens).parse_program()
         xml_text = to_xml_string(constants)
+
         with open(args.output, "w", encoding="utf-8") as f_out:
             f_out.write(xml_text + "\n")
+            
     except (OSError, SyntaxError, TypeError) as err:
         print(f"Ошибка: {err}", file=sys.stderr)
         sys.exit(1)
