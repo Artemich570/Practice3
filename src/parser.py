@@ -34,7 +34,8 @@ class Parser:
         kind, _ = self.current()
         if kind == "NUMBER":
             raw = self.eat("NUMBER")
-            return float(raw) if ("." in raw or "e" in raw.lower()) else int(raw)
+            return float(raw) if ("." in raw or "e" in raw.lower()) \
+                else int(raw)
         if kind == "LBRACE":
             return self.parse_array()
         if kind == "PIPE":
